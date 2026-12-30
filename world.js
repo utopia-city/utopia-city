@@ -46,6 +46,11 @@ const PLACES={
   meta:[[11,1],[12,1],[13,1],[14,1]]
 };
 const WALK_STOPS=['jobs','obelisk','trading','pay','research','meta','gate'];
+// Fixed tiles where city.js stands a citizen at the Work Hall counters (placeAtCounters): up to 4 per counter.
+// "open" is never assigned today (no citizen state maps to it), so only wip and paid are ever occupied.
+const COUNTER_X={open:5,wip:7,paid:9};
+const COUNTER_SPOTS={};
+for(const k of Object.keys(COUNTER_X)){const cx=COUNTER_X[k];COUNTER_SPOTS[k]=[[cx,2],[cx-1,2],[cx,3],[cx-1,3]]}
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
 const key=(gx,gy)=>gx+','+gy;
 
@@ -207,7 +212,7 @@ function load(onReady,onFail){
 
 UC.world={
   P,ST,GW,GH,TW,TH,S,W,H,OX,OY,SPRITE_W,SPRITE_H,
-  iso,toGrid,Z,zone,inZone,solid,blocked,PLACES,bfs,key,
+  iso,toGrid,Z,zone,inZone,solid,blocked,PLACES,COUNTER_X,COUNTER_SPOTS,bfs,key,
   show,visible,load,step,
   get reduce(){return reduce},
   get agents(){return A}

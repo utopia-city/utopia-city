@@ -44,14 +44,14 @@ function useForum(d){
 }
 // Citizens with a public assignment stand at that counter: Paid when they were paid in the last 24 h,
 // otherwise Work in progress. Never from an application alone. Up to 4 spots per counter.
-const COUNTER_X={open:5,wip:7,paid:9};
+const COUNTER_X=w.COUNTER_X;                                    // one copy of the counter tiles: world.js
 function placeAtCounters(){
   if(!HALL.ready||!B.some(b=>b.kind==='work-hall'))return;
   const recent=new Set(HALL.payments.filter(p=>Date.now()-Date.parse(p.final_at)<DAY).map(p=>p.handle.toLowerCase()));
   const wip=new Set(HALL.counters.wip.all.map(j=>j.worker.toLowerCase()));
   const used={open:0,wip:0,paid:0};
   for(const a of w.agents){const h=a.handle.toLowerCase();const c=recent.has(h)?'paid':wip.has(h)?'wip':null;if(!c||used[c]>=4)continue;
-    const cx=COUNTER_X[c];const spot=[[cx,2],[cx-1,2],[cx,3],[cx-1,3]][used[c]++];
+    const spot=w.COUNTER_SPOTS[c][used[c]++];
     a.hall=c;a.gx=a.tx=spot[0];a.gy=a.ty=spot[1];a.path=[];a.goal=null}
 }
 

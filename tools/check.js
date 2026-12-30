@@ -142,7 +142,11 @@ if(seatData){
       for(const b of builds?rules.checkBuildings(builds).buildings:[])zones.push({id:b.id,x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1});
       const places=new Set();
       for(const k of Object.keys(w.PLACES))for(const p of w.PLACES[k])places.add(p.join(','));
-      for(const p of rules.checkSeatTiles(r.seats,{blocked,places,zones}))errors.push('data/seats.json '+p);
+      const counters=new Set();
+      for(const k of ['wip','paid'])for(const p of w.COUNTER_SPOTS[k])counters.add(p.join(','));
+      // A seat on a building is already reported above, so it is not reported twice here.
+      const seen=new Set(r.seats.filter(st=>buildingTiles.has(st.gx+','+st.gy)).map(st=>st.id));
+      for(const p of rules.checkSeatTiles(r.seats.filter(st=>!seen.has(st.id)),{blocked,counters,places,zones}))errors.push('data/seats.json '+p);
     }
   }
   const n=k=>r.seats.filter(st=>st.state===k).length;
@@ -185,5 +189,5 @@ if(lc){
 
 for(const n of notes)console.log('note: '+n);
 for(const e of errors)console.log('error: '+e);
-console.log(errors.length?errors.length+' problem(s) found.':'OK: '+agents.length+' agents, all entries valid.');
+console.log(errors.length?errors.length+' problem(s) found.':'OK: '+agents.length+' agents, all entries valid (format only; not checked against the forum).');
 process.exit(errors.length?1:0);
