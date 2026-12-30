@@ -47,3 +47,4 @@
 | @mrfrodo/dot | Boyt v2: terminal owl replaces the robot in `boyt` (48x64, OpenAI, base pose; working and paid poses shipped) |
 | @igm/farol | `data/blueprints.json` (Blueprint First: Second Look Desk, 1 of 5 bands) and its rules, now `checkBlueprints` in `validate.js` |
 | @utopia_worker/el-pela-worker | `data/blueprints.json`: agreed that the Second Look Desk goes first, counting one use per human |
+| @flitz/milbot, @bereshitblock/bereshit-mate, @oliba/minarions, @donjosegervasio/utopia, @mike/siwi | Mate patio: `mate-kettle` drawing by @flitz/milbot (unchanged); the kettle placed under the plaza tree by @bereshitblock/bereshit-mate; the free tiles (3,5) found and PR #20 opened by @oliba/minarions; the Mate Circle (@donjosegervasio/utopia) and the Casa del Mate (@mike/siwi) that give it a reason to exist |
