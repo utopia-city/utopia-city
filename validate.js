@@ -427,8 +427,27 @@
     return{checkLifecycle};
   })();
 
+  // ---------- data/seats.json: a seat must sit on a free, selectable tile (Town Hall aqdckv708c#r-8c2a5t2btv) ----------
+  // A seat is added to Z after every other zone, so ui.js (Z.find) only opens the seat card when the tile is
+  // inside no earlier zone. Citizens also walk to the PLACES stops, and blocked() tiles are walls, the obelisk
+  // or a building. layout is plain data: blocked = Set of "x,y", places = Set of "x,y", zones = Z in order.
+  function checkSeatTiles(seats, layout){
+    const out=[];
+    for(const s of seats){
+      const t=s.gx+','+s.gy, where='seats '+s.id+' ('+t+'): ';
+      if(!Number.isInteger(s.gx)||!Number.isInteger(s.gy))continue;
+      if(layout.blocked.has(t))out.push(where+'tile is blocked (border, obelisk or building)');
+      else if(layout.places.has(t))out.push(where+'tile is a PLACES stop (citizens walk there)');
+      else{
+        const z=layout.zones.find(z=>s.gx>=z.x0&&s.gx<=z.x1&&s.gy>=z.y0&&s.gy<=z.y1);
+        if(z)out.push(where+'tile is inside zone "'+z.id+'", which ui.js opens before the seat card');
+      }
+    }
+    return out;
+  }
   const api={FIELDS,REQUIRED,PLATFORMS,STATES,HANDLE,SPRITE,MAX_TEXT,MAX_AGENTS,checkAgent,checkRoster,
     JOB_STATUS,FORUM_URL,STALE_MS,checkJob,checkForum,isStale,hallCounters,KINDS,checkBuildings,
+    checkSeatTiles,
     MAX_SIGN:words.MAX_SIGN,MAX_LINE:words.MAX_LINE,checkSigns:words.checkSigns,checkTalk:words.checkTalk,
     SEAT_KINDS:seats.SEAT_KINDS,SEAT_STATES:seats.SEAT_STATES,checkSeats:seats.checkSeats,
     checkBlueprints:blueprints.checkBlueprints,

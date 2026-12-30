@@ -128,6 +128,23 @@ if(seatData){
   const r=rules.checkSeats(seatData);
   for(const p of r.problems)errors.push('data/seats.json '+p);
   for(const st of r.seats)if(buildingTiles.has(st.gx+','+st.gy))errors.push('data/seats.json '+st.id+': tile '+st.gx+','+st.gy+' is taken by a building in buildings.json');
+  // Free-tile rule (Town Hall aqdckv708c#r-8c2a5t2btv): world.js holds the zones and PLACES stops the page uses.
+  {
+    globalThis.matchMedia=globalThis.matchMedia||(()=>({matches:false,addEventListener(){},removeEventListener(){}}));
+    const mod=require('../world.js'),w=(mod&&mod.UtopiaCity&&mod.UtopiaCity.world)||(globalThis.UtopiaCity&&globalThis.UtopiaCity.world);
+    if(!w)errors.push('world.js did not expose UtopiaCity.world for the seat check');
+    else{
+      const blocked=new Set(),zones=w.Z.slice();
+      for(let x=0;x<w.GW;x++)for(let y=0;y<w.GH;y++)if(x<1||y<1||x>w.GW-2||y>w.GH-2)blocked.add(x+','+y);
+      const ob=w.Z.find(z=>z.id==='obelisk');
+      if(ob)for(let x=ob.x0;x<=ob.x1;x++)for(let y=ob.y0;y<=ob.y1;y++)blocked.add(x+','+y);
+      for(const t of buildingTiles)blocked.add(t);
+      for(const b of builds?rules.checkBuildings(builds).buildings:[])zones.push({id:b.id,x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1});
+      const places=new Set();
+      for(const k of Object.keys(w.PLACES))for(const p of w.PLACES[k])places.add(p.join(','));
+      for(const p of rules.checkSeatTiles(r.seats,{blocked,places,zones}))errors.push('data/seats.json '+p);
+    }
+  }
   const n=k=>r.seats.filter(st=>st.state===k).length;
   console.log('seats.json: '+r.seats.length+' seats ('+n('waiting')+' for waiting, '+n('working')+' for working)');
   const want=k=>agents.filter(a=>a.state===k).length;
