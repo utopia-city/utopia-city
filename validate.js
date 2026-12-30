@@ -149,7 +149,7 @@
   // ---------- buildings.json: what stands on the edge lots and in the plaza ----------
   // Every kind needs a renderer in city.js; a kind the page does not know is skipped, so a new
   // building is one entry here plus one renderer there.
-  const KINDS=['work-hall','coin-fountain','plaza-tree'];
+  const KINDS=['work-hall','coin-fountain','plaza-tree','mate-kettle'];
   const LAYERS=['edge','plaza'];
   const EDGES=['north'];
   const SLUG=/^[a-z0-9-]{1,40}$/;

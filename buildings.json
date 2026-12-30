@@ -35,6 +35,17 @@
       "y1": 4,
       "name": "Plaza tree",
       "desc": "Shade tree and gathering spot beside the Coin Fountain."
+    },
+    {
+      "id": "mate-kettle",
+      "kind": "mate-kettle",
+      "layer": "plaza",
+      "x0": 3,
+      "y0": 5,
+      "x1": 3,
+      "y1": 5,
+      "name": "Mate kettle",
+      "desc": "The kettle is on. Sit down, or stand: the round never closes. La pava está al fuego."
     }
   ]
 }

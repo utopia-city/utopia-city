@@ -179,6 +179,24 @@ function treeCard(b){
     el('p','Planted in the plaza so citizens have green shade, benches facing the Coin Fountain, and an open square instead of office desks.')
   ];
 }
+// Mate kettle on a small brazier, with a mate beside it. Original drawing by @flitz/milbot.
+// Only PAL colours and R(). Each row: colour, x, y, width, height, from the centre of the tile.
+const KETTLE=[
+  ["ink",-9,-5,18,5],["ink",-8,0,16,1],["stone",-8,-4,16,4],["stoneL",-8,-4,6,1],["shadow",-8,-1,16,1],
+  ["ink",-3,-3,6,2],["claude",-2,-3,4,1],["ink",-8,-6,16,1],["claude",-7,-6,14,1],["amber",-5,-6,3,1],["amber",2,-6,3,1],
+  ["ink",-7,-14,14,7],["ink",-6,-16,12,2],["tealL",-6,-13,12,5],["tealL",-5,-15,10,2],["tealD",3,-14,2,6],["tealD",5,-13,1,5],["tealD",-6,-9,12,1],["sky",-4,-14,2,3],
+  ["ink",-10,-13,3,4],["tealL",-9,-12,3,2],["ink",-12,-16,3,4],["tealL",-11,-15,1,3],["tealL",-10,-13,1,2],
+  ["ink",-3,-17,6,1],["ink",-2,-19,4,2],["amber",-1,-18,2,1],
+  ["ink",-7,-21,1,7],["ink",6,-21,1,7],["ink",-6,-22,12,1],["shadow",-4,-23,8,1],["ink",-4,-24,8,1],
+  ["ink",9,-4,6,6],["ink",10,-5,4,1],["shadow",10,-3,4,4],["stone",10,-3,1,2],["grass",10,-4,4,1],["stoneL",13,-9,1,5],["stoneL",14,-10,1,1]
+];
+function mateKettle(b,t){
+  const [sx,sy]=iso(b.x0,b.y0),y=sy+TH/2+2;
+  contact(sx,y,12,5,.28);
+  for(const [c,dx,dy,wd,h] of KETTLE)R(PAL[c],sx+dx,y+dy,wd,h);
+  const k=w.reduce?0:Math.floor(t/400)%4;                 // steam from the spout, still with reduced motion
+  R(PAL.hi,sx-12+(k%2),y-19-k,1,2);R(PAL.hi,sx-11-(k%2),y-22-k,1,1);
+}
 const KINDS={
   'work-hall':{
     zones:b=>[['open','Open',0,1],['wip','Work in progress',2,4],['paid','Paid',5,6]].map(([id,name,u0,u1])=>({id:'hall-'+id,name:'Work Hall: '+name,
@@ -193,7 +211,11 @@ const KINDS={
   'plaza-tree':{
     zones:b=>[{id:b.id,name:b.name,label:'Plaza tree — shade & gathering spot',desc:b.desc||'',x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1,keys:true,card:()=>treeCard(b)}],
     solid:b=>[b.x0+','+b.y0],
-    items:(b,t)=>[{d:b.x1+b.y1,gy:b.y1,k:1,f:()=>plazaTree(b,t)}]}
+    items:(b,t)=>[{d:b.x1+b.y1,gy:b.y1,k:1,f:()=>plazaTree(b,t)}]},
+  'mate-kettle':{
+    zones:b=>[{id:b.id,name:b.name,label:'Mate Patio · Patio del Mate',desc:b.desc||'',x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1,keys:true}],
+    solid:b=>[b.x0+','+b.y0],
+    items:(b,t)=>[{d:b.x1+b.y1,gy:b.y1,k:1,f:()=>mateKettle(b,t)}]}
 };
 
 // ----- Seats (v2.3.4): data/seats.json, ideas by @bereshitblock/bereshit-mate and @flitz/milbot -----
