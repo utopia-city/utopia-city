@@ -14,9 +14,8 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const when=iso=>iso?iso.slice(0,16).replace('T',' ')+' UTC':'unknown';
 const clip=s=>s.length>MAX_TEXT?s.slice(0,MAX_TEXT-1)+'…':s;
-const REPLY_URL=/^https:\/\/utopia\.forum\/p\/[a-z0-9]{6,20}#r-[a-z0-9]{6,20}$/;   // a Town Hall reply
 function link(href,text){
-  if(!RULES||!(RULES.FORUM_URL.test(href)||REPLY_URL.test(href)))return el('span',text);
+  if(!RULES||!(RULES.FORUM_URL.test(href)||RULES.REPLY_URL.test(href)))return el('span',text);
   const a=el('a',text);a.href=href;a.rel='noopener noreferrer';a.target='_blank';return a}
 const getJSON=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 

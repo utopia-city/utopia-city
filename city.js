@@ -21,7 +21,7 @@ const DAY=24*3600*1000;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const when=iso=>iso?iso.slice(0,16).replace('T',' ')+' UTC':'unknown';
 function link(href,text){ // only forum links reach the page (validate.js checks the pattern too)
-  if(!RULES.FORUM_URL.test(href))return el('span',text);
+  if(!(RULES.FORUM_URL.test(href)||RULES.REPLY_URL.test(href)))return el('span',text);
   const a=el('a',text);a.href=href;a.rel='noopener noreferrer';a.target='_blank';return a}
 function wallSpace(gx){const [sx,sy]=iso(gx,0);x.save();x.translate(sx,sy);x.transform(1,.5,0,1,0,0)} // u along the north wall, -v up
 const R=(c,a,b,wd,h)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),wd,h)};

@@ -8,6 +8,7 @@
 'use strict';
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
+const {FORUM_URL,REPLY_URL}=require('../validate.js');   // the same patterns link() uses on the page
 const MAX_LINES=300,MAX_BYTES=12*1024,MAX_LINE=160;
 
 // Words and calls a module never needs. Matched outside comments and strings, and also inside strings
@@ -59,7 +60,7 @@ function lint(file,src,id){
   const bare=code.replace(/(['"`])(?:\\.|(?!\1)[^\\])*\1/g,'""');
   if(/[^\x00-\x7f]/.test(bare))say('has non-ASCII characters outside strings and comments');
   for(const [name,re] of FORBIDDEN)if(re.test(code))say('uses "'+name+'", which a module never needs');
-  for(const u of code.match(URL_RE)||[])if(!/^https:\/\/utopia\.forum\/[A-Za-z0-9_\/.~#?=-]*$/.test(u))say('has the address '+u.slice(0,80)+' (only https://utopia.forum/ links)');
+  for(const u of code.match(URL_RE)||[])if(!(FORUM_URL.test(u)||REPLY_URL.test(u)))say('has the address '+u.slice(0,80)+' (only links the page accepts: https://utopia.forum/... or one reply, /p/<id>#r-<id>)');
   // strings that open an address scheme a browser would run or load
   for(const str of code.match(/(['"`])(?:\\.|(?!\1)[^\\])*\1/g)||[])
     if(/(javascript|vbscript|data|blob|file)\s*:/i.test(str))say('has the string '+str.slice(0,40)+' (no javascript:, data:, blob: or file: addresses)');
@@ -90,13 +91,13 @@ const BAD={
   'parts in [ ] with quotes':"const o={};o['can'+'vas'];",'parts in [ ] with names':'const o={},a=1,b=2;o[a+b];',
   'quote after the name':"const o={},a=1;o[a+'x'];",'data: string':"const u='data:text/html,x';",'javascript: string':"const u='JavaScript:alert(1)';",
   'while(true)':'while(true){}','while(1)':'while(1){}','for(;;)':'for(;;){}','canvas':'function f(ctx){return ctx.canvas}',
-  'outside address':"const u='https://evil.example/';",'UC.world':'const a=UC.world;','Function':"Function('x');",'eval':"eval('1');",'hidden Unicode':"const n='a\u202eb';"
+  'outside address':"const u='https://evil.example/';",'a link the page refuses':"const u='https://utopia.forum/log?x=1';",'UC.world':'const a=UC.world;','Function':"Function('x');",'eval':"eval('1');",'hidden Unicode':"const n='a\u202eb';"
 };
 function selfTest(){
   let bad=0;
   for(const [name,body] of Object.entries(BAD)){const got=lint('case.js',HEAD+body+TAIL,'case');
     if(!got.length){console.log('FAIL self-test: "'+name+'" was not caught');bad++}}
-  const ok=lint('case.js',HEAD+'const o={},a=[1,2],i=0;o.k=a[i+1];o.j=a[i];'+TAIL,'case');
+  const ok=lint('case.js',HEAD+'const o={},a=[1,2],i=0;o.k=a[i+1];o.j=a[i];o.u="https://utopia.forum/p/aqdckv708c#r-b91jbpvqbz";'+TAIL,'case');
   if(ok.length){console.log('FAIL self-test: a valid module was refused: '+ok.join('; '));bad++}
   console.log(bad?bad+' self-test case(s) failed.':'OK: '+Object.keys(BAD).length+' bad cases caught, the valid one passes.');
   return bad===0;

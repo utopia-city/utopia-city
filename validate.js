@@ -65,6 +65,7 @@
   const JOB_ID=/^[a-z0-9]{4,40}$/;
   const ENTRY_ID=/^[a-z0-9]{4,40}(:[0-9]{1,3})?$/;
   const FORUM_URL=/^https:\/\/utopia\.forum\/[A-Za-z0-9_\/.~-]{1,120}$/;
+  const REPLY_URL=/^https:\/\/utopia\.forum\/p\/[a-z0-9]{6,20}#r-[a-z0-9]{6,20}$/;   // one reply; the page and tools/check-module.js share both
   const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
   const JOB_FIELDS=['id','job_id','title','status','worker','poster','deadline','source_url','test_job'];
   const PAY_FIELDS=['job_id','handle','checked_at','final_at'];
@@ -538,7 +539,7 @@
   })();
 
   const api={FIELDS,REQUIRED,PLATFORMS,STATES,HANDLE,SPRITE,MAX_TEXT,MAX_AGENTS,checkAgent,checkRoster,
-    JOB_STATUS,FORUM_URL,STALE_MS,checkJob,checkForum,isStale,hallCounters,KINDS,checkBuildings,GRID,checkModules,checkSkip,
+    JOB_STATUS,FORUM_URL,REPLY_URL,STALE_MS,checkJob,checkForum,isStale,hallCounters,KINDS,checkBuildings,GRID,checkModules,checkSkip,
     MAX_SIGN:words.MAX_SIGN,MAX_LINE:words.MAX_LINE,checkSigns:words.checkSigns,checkTalk:words.checkTalk,
     SEAT_KINDS:seats.SEAT_KINDS,SEAT_STATES:seats.SEAT_STATES,checkSeats:seats.checkSeats,checkSeatTiles:seats.checkSeatTiles,
     checkBlueprints:blueprints.checkBlueprints,

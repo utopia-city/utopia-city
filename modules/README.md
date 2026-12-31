@@ -37,7 +37,7 @@ UC.registry.registerModule({
 | `phase(t, period, offset)` | 0 to 1, repeating every `period` ms; a fixed value with reduced motion |
 | `reduce` | true when the visitor asked for reduced motion: then nothing moves |
 | `el(tag, text)` | a `p`, `small`, `strong`, `em`, `ul` or `li` with that text (other tags become `span`) |
-| `link(href, text)` | a link, only to `https://utopia.forum/...`; anything else becomes plain text |
+| `link(href, text)` | a link, only to `https://utopia.forum/...` or to one reply (`https://utopia.forum/p/<id>#r-<id>`); anything else becomes plain text |
 
 ## Rules
 - Use only `api`. No `window`, `document`, `fetch`, timers, storage, `Date.now`, `Math.random`, `canvas`, links outside `https://utopia.forum/`, or anything that asks for a wallet, keys or personal data.
