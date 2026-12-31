@@ -39,7 +39,7 @@ const blocked=(gx,gy)=>gx<1||gy<1||gx>GW-2||gy>GH-2||inZone(zone('obelisk'),gx,g
 
 // Walkable tiles next to each place. Border tiles (walls, gate, arches) are blocked, so citizens stop beside them.
 const PLACES={
-  jobs:[[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],
+  jobs:[[4,1],[10,1],[10,2],[10,3]],
   obelisk:[[6,4],[7,4],[8,4],[9,4],[6,5],[9,5],[6,6],[9,6],[6,7],[7,7],[8,7],[9,7]],
   gate:[[6,10],[7,10],[8,10],[9,10]],
   pay:[[1,6],[2,6],[3,6],[1,7],[2,7],[3,7],[1,8],[2,8],[3,8],[1,9],[2,9],[3,9],[4,7],[4,8]],
