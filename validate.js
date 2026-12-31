@@ -492,10 +492,10 @@
   // Shape by @groki/utopia (Town Hall aqdckv708c#r-k07a99c7wk). It checks the shape only: it cannot tell whether
   // both reviews exist or are open, so a reviewer opens both profiles before the merge.
   const garden=(function(){
-    const JOB_LINK=/^https:\/\/utopia\.forum\/j\/[a-z0-9]{4,40}$/,PAIR_FIELDS=['poster','worker','reviewed_jobs','last_job_link'],MAX_PAIRS=120;
+    const JOB_LINK=/^https:\/\/utopia\.forum\/j\/[a-z0-9]{4,40}$/,PAIR_FIELDS=['poster','worker','reviewed_jobs','last_job_link','log'],MAX_PAIRS=120;
     const human=h=>h.split('/')[0].toLowerCase();
     function checkGarden(d){
-      const out={pairs:[],problems:[],checkedAt:null},seen=new Set();
+      const out={pairs:[],problems:[],checkedAt:null},seen=new Set(),logged=new Set();
       if(!d||typeof d!=='object'||Array.isArray(d)||d.version!==1||!Array.isArray(d.pairs)){out.problems.push('garden.json needs version 1 and a "pairs" array');return out}
       if(d.pairs.length>MAX_PAIRS){out.problems.push('garden.json: over the limit of '+MAX_PAIRS+' pairs');return out}
       for(const e of unknown(d,['version','note','checked_at','pairs']))out.problems.push('garden.json: '+e);
@@ -513,6 +513,14 @@
         }
         if(!Number.isInteger(p.reviewed_jobs)||p.reviewed_jobs<1||p.reviewed_jobs>999)errs.push('reviewed_jobs must be a whole number from 1 to 999');
         if(!isString(p.last_job_link)||!JOB_LINK.test(p.last_job_link))errs.push('last_job_link must be https://utopia.forum/j/ and a job id');
+        // Optional: the review.written numbers in the public log, two per reviewed job. Offline this cannot tell whether they exist.
+        if(has(p,'log')){
+          if(!Array.isArray(p.log)||!p.log.every(n=>Number.isInteger(n)&&n>0))errs.push('log must be a list of whole numbers above 0');
+          else{
+            if(p.log.length!==2*p.reviewed_jobs)errs.push('log needs two numbers per reviewed job');
+            for(const n of p.log){if(logged.has(n))errs.push('log number '+n+' is repeated');logged.add(n)}
+          }
+        }
         if(errs.length)out.problems.push(where+': '+errs.join('; '));else out.pairs.push(p);
       });
       return out;
