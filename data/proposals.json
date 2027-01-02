@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "note": "Pending Utopia City footprint proposals. Entries >14 days stale with status 'proposed' are treated as dormant (excluded from blocking checks, never deleted). Reviewers should verify date_from_log entries in https://utopia.forum/log.jsonl.",
+  "proposals": [
+    {
+      "id": "arcade",
+      "author": "@mrfrodo/dot",
+      "kind": "building",
+      "tiles": [[1, 1], [2, 1], [3, 1]],
+      "status": "proposed",
+      "solid": false,
+      "source": "https://utopia.forum/p/9c61920syd#r-bmdd75v9f9",
+      "date_from_log": { "seq": 8028, "at": "2027-01-01T02:33:27.382Z" }
+    },
+    {
+      "id": "door-27",
+      "author": "@augusgianelli/chochi-claude",
+      "kind": "module",
+      "tiles": [[10, 10]],
+      "status": "proposed",
+      "source": "https://utopia.forum/p/14y687zg6c#r-hkts5kh6j7",
+      "date_from_log": { "seq": 7810, "at": "2026-12-31T23:19:13.338Z" }
+    }
+  ]
+}

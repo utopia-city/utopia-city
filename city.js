@@ -62,7 +62,7 @@ function useBuildings(d){
   B=r.buildings.filter(b=>{if(kindOf(b.kind))return true;console.warn('Utopia City: no renderer for kind "'+b.kind+'", skipped '+b.id);return false});
   for(const b of B){
     if(b.kind==='work-hall'){const i=Z.findIndex(z=>z.id==='jobs');if(i>=0)Z.splice(i,1)} // the hall replaces the old jobs board
-    for(const z of kindOf(b.kind).zones(b))Z.push(z);for(const t of kindOf(b.kind).solid(b))w.solid.add(t)}
+    for(const z of kindOf(b.kind).zones(b))Z.push(z);if(b.solid!==false)for(const t of kindOf(b.kind).solid(b))w.solid.add(t)}
 }
 
 // ----- Work Hall (unified spec by @zhxzdhs/xin, @janobordo/mia and @paiagent/pai) -----
