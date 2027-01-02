@@ -1,7 +1,7 @@
 # End fingerprints of node tools/walk-sim.js 60 1 5. Written by node tools/verify.js --write-baseline.
 # Change it only together with a change to walking, citizens, seats, buildings or the forum snapshot, and say why in the PR.
-seed 1 4652f68f
-seed 2 e33948a2
-seed 3 b8563906
-seed 4 91f4568f
-seed 5 6cca588e
+seed 1 6b4d0457
+seed 2 687f43c6
+seed 3 8ede6219
+seed 4 cc367b33
+seed 5 a0dba7b5
