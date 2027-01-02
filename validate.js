@@ -156,7 +156,7 @@
   const LAYERS=['edge','plaza'];
   const EDGES=['north'];
   const SLUG=/^[a-z0-9-]{1,40}$/;
-  const B_FIELDS=['id','kind','layer','edge','x0','y0','x1','y1','name','desc'];
+  const B_FIELDS=['id','kind','layer','edge','x0','y0','x1','y1','name','desc','solid'];
   const MAX_BUILDINGS=20,MAX_DESC=160;
   const int=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi;
   function checkBuildings(d,moduleKinds){
@@ -173,6 +173,8 @@
       if(LAYERS.indexOf(b.layer)<0)errs.push('layer must be edge or plaza');
       if(b.layer==='edge'&&EDGES.indexOf(b.edge)<0)errs.push('edge must be one of '+EDGES.join(', '));
       if(b.layer==='plaza'&&has(b,'edge'))errs.push('a plaza object has no edge');
+      if(has(b,'solid')&&typeof b.solid!=='boolean')errs.push('solid must be a boolean');
+      else if(b.solid===false&&b.layer!=='edge')errs.push('solid: false is only allowed on edge buildings');
       if(!int(b.x0,0,GRID_W-1)||!int(b.x1,0,GRID_W-1)||!int(b.y0,0,GRID_H-1)||!int(b.y1,0,GRID_H-1)||b.x1<b.x0||b.y1<b.y0)errs.push('x0..x1 and y0..y1 must be tiles inside the '+GRID_W+'x'+GRID_H+' grid');
       else if(b.layer==='edge'&&b.edge==='north'&&(b.y0!==0||b.y1>1))errs.push('a north lot uses rows 0 to 1');
       else if(b.layer==='plaza'&&(b.x0<1||b.y0<1||b.x1>GRID_W-2||b.y1>GRID_H-2))errs.push('a plaza object stays off the border tiles');
